@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tableau de bord de suivi KALATA TRADING BOT AI.">
+<title>KALATA TRADING BOT AI — Dashboard</title>
+<style>
+:root{--bg:#08111f;--panel:#101d30;--panel2:#14243a;--line:#263a53;--text:#edf4ff;--muted:#9db0c9;--green:#27d69b;--red:#ff6b75;--amber:#f4bd58;--blue:#6db5ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 12% 0%,#173252 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:22px 16px 55px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#27d69b,#167eae);display:grid;place-items:center;color:#05251c;font-weight:900;font-size:19px}.brand h1{font-size:clamp(20px,4vw,29px);margin:0;line-height:1.15}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}.tag{border:1px solid #8a6932;background:#332918;color:#ffdc9a;border-radius:99px;padding:6px 11px;font-size:12px;font-weight:750}
+.hero{border:1px solid var(--line);border-radius:20px;padding:22px;background:linear-gradient(120deg,#132b42,#0e1a2b 72%);display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}.hero h2{font-size:23px;margin:0 0 5px}.hero p{color:var(--muted);margin:0}.status{display:flex;align-items:center;gap:8px;color:var(--amber);font-weight:700;font-size:13px}.dot{width:9px;height:9px;border-radius:50%;background:var(--amber);box-shadow:0 0 12px #f4bd5877}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:15px 0}.panel,.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:23px;margin:5px 0 1px}.stat em{font-style:normal;font-size:12px;color:var(--muted)}.layout{display:grid;grid-template-columns:1.35fr .85fr;gap:14px}.panel h3{margin:0 0 13px;font-size:16px}.muted{color:var(--muted)}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.value{font-weight:750}.green{color:var(--green)}.red{color:var(--red)}.amber{color:var(--amber)}.controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}button{border:0;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer;background:var(--green);color:#06251b}button.secondary{background:#223852;color:var(--text);border:1px solid var(--line)}button:disabled{opacity:.55;cursor:not-allowed}.notice{margin-top:14px;border-left:4px solid var(--amber);background:#2b2519;color:#f5dfb5;padding:13px 15px;border-radius:10px;font-size:13px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:480px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:600}.empty{text-align:center;color:var(--muted);padding:20px 8px}.bar{height:8px;border-radius:99px;background:#263a53;overflow:hidden;margin:8px 0}.bar span{display:block;width:0;height:100%;background:var(--green)}.footer{margin-top:20px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:12px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}}@media(max-width:430px){.wrap{padding:14px 10px 35px}.stat{padding:12px}.stat strong{font-size:19px}.hero{padding:17px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">K</div><div><h1>KALATA TRADING BOT AI</h1><p>Tableau de bord · Forex · MetaTrader 5 · M15</p></div></div>
+ <span class="tag">VERSION DASHBOARD 1.0</span>
+</header>
+<section class="hero">
+ <div><h2>Vue d'ensemble du robot</h2><p>Suivi de la stratégie EMA 50/200 · RSI 14 · FVG · ATR 14</p></div>
+ <div class="status"><span class="dot" id="statusDot"></span><span id="statusText">MT5 non connecté</span></div>
+</section>
+<section class="grid">
+ <article class="stat"><small>Capital de référence</small><strong>50 000 FCFA</strong><em>Montant de configuration</em></article>
+ <article class="stat"><small>Risque par transaction</small><strong>0,5 %</strong><em>250 FCFA théoriques</em></article>
+ <article class="stat"><small>Objectif risque/rendement</small><strong>1 : 2</strong><em>Selon le Stop Loss calculé</em></article>
+ <article class="stat"><small>Perte journalière limite</small><strong>2 %</strong><em>1 000 FCFA théoriques</em></article>
+</section>
+<div class="layout">
+ <section class="panel">
+  <h3>État des marchés</h3>
+  <div class="row"><span class="muted">Symbole sélectionné</span><span class="value">EURUSD</span></div>
+  <div class="row"><span class="muted">Unité de temps</span><span class="value">M15</span></div>
+  <div class="row"><span class="muted">Signal actuel</span><span class="value amber" id="signal">En attente des données MT5</span></div>
+  <div class="row"><span class="muted">Positions ouvertes</span><span class="value" id="positions">—</span></div>
+  <div class="row"><span class="muted">Dernière analyse</span><span class="value" id="lastCheck">Non disponible</span></div>
+  <div class="controls">
+   <button id="demoBtn" type="button">Activer l'aperçu démo</button>
+   <button class="secondary" id="pauseBtn" type="button" disabled>Mettre en pause</button>
+  </div>
+  <div class="notice" id="demoNotice">Aperçu hors connexion : les chiffres et signaux réels ne sont pas encore reçus de MetaTrader 5. Le bouton démo anime uniquement l'interface et ne passe aucun ordre.</div>
+ </section>
+ <section class="panel">
+  <h3>Gestion du risque</h3>
+  <div class="row"><span class="muted">Risque cible</span><span class="value">0,5 %</span></div>
+  <div class="row"><span class="muted">Stop Loss</span><span class="value">ATR × 1,5</span></div>
+  <div class="row"><span class="muted">Take Profit</span><span class="value">2 × le risque</span></div>
+  <div class="row"><span class="muted">Martingale</span><span class="value green">Désactivée</span></div>
+  <div class="row"><span class="muted">Limite quotidienne</span><span class="value">2 %</span></div>
+  <p class="muted" style="font-size:12px;margin:14px 0 4px">Perte journalière utilisée (aperçu)</p>
+  <div class="bar"><span id="riskBar"></span></div>
+  <small class="muted" id="riskText">Aucune donnée de compte disponible</small>
+ </section>
+</div>
+<section class="panel" style="margin-top:14px">
+ <h3>Historique des transactions</h3>
+ <div class="tablewrap"><table><thead><tr><th>Date / heure</th><th>Symbole</th><th>Direction</th><th>Volume</th><th>Résultat</th><th>Statut</th></tr></thead>
+ <tbody id="history"><tr><td colspan="6" class="empty">Aucune transaction reçue. Connectez une passerelle MT5 pour afficher l'historique réel.</td></tr></tbody></table></div>
+</section>
+<section class="panel" style="margin-top:14px">
+ <h3>Connexion MetaTrader 5</h3>
+ <p class="muted">Cette page HTML est un tableau de bord visuel autonome. Un fichier HTML ouvert dans le navigateur ne peut pas lire directement le compte MT5. Pour afficher le solde, les signaux et les transactions réels, il faudra développer une passerelle sécurisée (par exemple EA MQL5 vers un serveur/API), puis relier cette page à cette API.</p>
+ <div class="row"><span class="muted">Connexion API</span><span class="value amber">À configurer</span></div>
+ <div class="row"><span class="muted">Expert Advisor</span><span class="value">KALATA_TRADING_BOT_AI.mq5</span></div>
+</section>
+<footer class="footer">KALATA TRADING BOT AI · Tableau de bord de démonstration. Ce tableau ne donne aucun signal de marché réel et n'exécute aucun ordre. Testez toujours la stratégie dans le Strategy Tester et sur un compte démo avant tout usage réel.</footer>
+</main>
+<script>
+let demoOn=false, timer=null;
+const demoBtn=document.getElementById('demoBtn'), pauseBtn=document.getElementById('pauseBtn');
+function updateDemo(){
+ const now=new Date();
+ document.getElementById('statusText').textContent='Aperçu démo actif · MT5 non connecté';
+ document.getElementById('statusDot').style.background='var(--blue)';
+ document.getElementById('signal').textContent='Simulation — aucun signal réel';
+ document.getElementById('signal').className='value amber';
+ document.getElementById('positions').textContent='0 (simulation)';
+ document.getElementById('lastCheck').textContent=now.toLocaleTimeString('fr-FR');
+ document.getElementById('riskText').textContent='0 % utilisé — valeur fictive de démonstration';
+ document.getElementById('riskBar').style.width='0%';
+ document.getElementById('demoNotice').textContent='Mode aperçu actif. Les données affichées sont simulées ; aucun ordre n’est envoyé à un broker et aucun compte MT5 n’est connecté.';
+}
+demoBtn.addEventListener('click',()=>{
+ demoOn=true; updateDemo(); demoBtn.disabled=true; pauseBtn.disabled=false;
+ timer=setInterval(updateDemo,5000);
+});
+pauseBtn.addEventListener('click',()=>{
+ demoOn=false; clearInterval(timer); timer=null; demoBtn.disabled=false; pauseBtn.disabled=true;
+ document.getElementById('statusText').textContent='MT5 non connecté';
+ document.getElementById('statusDot').style.background='var(--amber)';
+ document.getElementById('signal').textContent='En attente des données MT5';
+ document.getElementById('positions').textContent='—';
+ document.getElementById('lastCheck').textContent='Non disponible';
+ document.getElementById('riskText').textContent='Aucune donnée de compte disponible';
+ document.getElementById('riskBar').style.width='0%';
+ document.getElementById('demoNotice').textContent='Aperçu arrêté. La connexion à MetaTrader 5 reste à configurer.';
+});
+</script>
+</body>
+</html>
