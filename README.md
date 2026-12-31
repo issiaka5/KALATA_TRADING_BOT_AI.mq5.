@@ -1,0 +1,1 @@
+# KALATA_TRADING_BOT_AI.mq5.
